@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYNTHא — 3D Genomic Audio Workstation</title>
+  <meta name="description" content="SYNTHא — Real 6-face 3D blueprint cube genomic music workstation with unified GENOME Phonosomic engine, hybrid SYNTH LAB (Dual Wavetable/FM/Wavefold, drop-in WAV granular resonator, 3×LFO & DNA Mod Matrix), 3D double-helix visualizer, dB Mixer, and 10-track Studio/Tracker recorder." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23060824' stroke='%23F2EC8B' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='bold' text-anchor='middle' fill='%23F2EC8B'%3E%D7%90%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Slim Single-Row Blueprint Top HUD -->
+    <header id="topbar" class="topbar" role="banner">
+      <div class="brand-group">
+        <button id="btn-cube-orbit" class="cube-overview-btn" type="button" aria-label="3D Cube Orbit" title="3D Cube Orbit [0 / Tab]">
+          <canvas id="mini-cube-canvas" class="mini-cube-canvas" width="68" height="68" aria-hidden="true"></canvas>
+          <span class="cube-btn-lbl">3D [0]</span>
+        </button>
+        <div class="brand-meta">
+          <h1 class="brand-logo"><bdi>SYNTH</bdi><span class="aleph">א</span></h1>
+          <span class="brand-sub">GENOMIC 3D</span>
+        </div>
+      </div>
+
+      <nav id="face-tabs" class="face-tabs" role="tablist" aria-label="Cube Faces"></nav>
+
+      <div id="transport-bar" class="transport-bar" role="region" aria-label="Transport">
+        <button id="btn-play" class="bp-btn bp-btn-accent bp-btn-sm" type="button">▶ PLAY</button>
+        <button id="btn-phase-reset" class="bp-btn bp-btn-sm" type="button" title="Phase Reset">↺</button>
+        <button id="btn-rec-top" class="bp-btn bp-btn-sm" type="button" title="Record [R]">● REC</button>
+
+        <label class="transport-field" for="input-bpm">
+          <span>BPM</span>
+          <input id="input-bpm" class="bp-input transport-bpm" type="number" min="40" max="240" step="1" value="108" />
+        </label>
+        <label class="transport-field" for="select-root">
+          <span>KEY</span>
+          <select id="select-root" class="bp-select bp-select-sm"></select>
+        </label>
+        <label class="transport-field" for="select-scale">
+          <select id="select-scale" class="bp-select bp-select-sm"></select>
+        </label>
+
+        <div class="master-vu-mini" aria-hidden="true" title="Master Stereo dB VU">
+          <div id="master-vu-bar-l" class="master-vu-mini-bar"></div>
+          <div id="master-vu-bar-r" class="master-vu-mini-bar"></div>
+        </div>
+      </div>
+
+      <div class="utility-group">
+        <button id="btn-wide-mode" class="bp-btn bp-btn-sm" type="button" title="Toggle Widescreen Face [W]" aria-pressed="false">⤢ WIDE</button>
+        <button id="btn-tutorial" class="tutorial-btn" type="button" aria-haspopup="dialog">? GUIDE</button>
+      </div>
+    </header>
+
+    <!-- Real Interactive 6-Face 3D Cube Stage -->
+    <main id="cube-viewport" class="cube-viewport is-settled" role="main">
+      <!-- Synchronized 3D Spatial Grid & Glowing 12-Edge Wireframe Cube Cage -->
+      <canvas id="cube-space-canvas" class="cube-space-canvas" aria-hidden="true"></canvas>
+
+      <!-- Physical CSS 3D Cube Holding All 6 Live Faces -->
+      <div id="cube-rig" class="cube-rig">
+        <section id="face-genome" class="cube-face cube-face--genome" data-face="genome" role="tabpanel" aria-label="GENOME"></section>
+        <section id="face-sequenze" class="cube-face cube-face--sequenze" data-face="sequenze" role="tabpanel" aria-label="SEQUENCES"></section>
+        <section id="face-synthlab" class="cube-face cube-face--synthlab" data-face="synthlab" role="tabpanel" aria-label="SYNTH LAB"></section>
+        <section id="face-dna3d" class="cube-face cube-face--dna3d" data-face="dna3d" role="tabpanel" aria-label="DNA 3D"></section>
+        <section id="face-mixer" class="cube-face cube-face--mixer" data-face="mixer" role="tabpanel" aria-label="MIXER"></section>
+        <section id="face-registratore" class="cube-face cube-face--registratore" data-face="registratore" role="tabpanel" aria-label="RECORDER"></section>
+      </div>
+
+      <!-- Subtle Floating Cube-Edge Direction Chevrons -->
+      <div class="cube-edge-nav" aria-label="Cube Navigation">
+        <button id="cube-nav-left" class="cube-edge-btn cube-edge-btn--left" type="button" aria-label="Rotate Left" title="Rotate Left">◀</button>
+        <button id="cube-nav-right" class="cube-edge-btn cube-edge-btn--right" type="button" aria-label="Rotate Right" title="Rotate Right">▶</button>
+        <button id="cube-nav-up" class="cube-edge-btn cube-edge-btn--up" type="button" aria-label="Rotate Up (MIXER)" title="Rotate Up (MIXER)">▲</button>
+        <button id="cube-nav-down" class="cube-edge-btn cube-edge-btn--down" type="button" aria-label="Rotate Down (RECORDER)" title="Rotate Down (RECORDER)">▼</button>
+      </div>
+
+      <!-- Live Orbit Mode HUD -->
+      <div id="cube-orbit-hud" class="cube-orbit-hud" aria-hidden="true">
+        <span class="bp-badge bp-badge-accent"><bdi>SYNTHא</bdi> // LIVE 3D CUBE</span>
+        <button id="btn-exit-orbit" class="bp-btn bp-btn-sm" type="button">✕ ESC</button>
+      </div>
+      <div id="cube-orbit-footer" class="cube-orbit-footer" aria-hidden="true">
+        <span class="bp-badge">Drag to orbit live 3D cube · Scroll to zoom · Click any face to enter</span>
+      </div>
+    </main>
+
+    <!-- Tutorial Modal Root -->
+    <div id="tutorial-root"></div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
